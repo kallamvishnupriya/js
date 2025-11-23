@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--external-->
+    <script src="index.js"></script>
+    <title>Document</title>
+</head>
+<body>
+    <h2>learning java script</h2>
+    <!--inline-->
+    <button onclick="alert('Hello!')">Click Me</button>
+    <!--internal-->
+    <script>
+    console.log("This is internal JavaScript");
+   </script>
+
+
+   <!--variables-->
+   <h2>JavaScript Variables Example</h2>
+   <p id="output"></p>
+   <script>
+        debugger;
+        var name = "Priya";
+        var name="vishnu";//reassigned
+        let age = 22;
+        const city = "Chennai";
+        age = 23; // updated age
+        // city = "Bangalore";(const can't be changed)
+        console.log("Name:", name);
+        console.log("Age:", age);
+        console.log("City:", city);
+         // Display values in the webpage
+        document.getElementById("output").innerHTML =
+            "Name: " + name + "<br>Age: " + age + "<br>City: " + city;
+   </script>
+</body>
+</html>

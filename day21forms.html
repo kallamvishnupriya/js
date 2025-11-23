@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display:flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <!--blur(outside),foucs(inside),sudmit,onchange,form default behaviour prevention-->
+    <h1>User Regestration</h1>
+    <form id="form">
+        <input type="text" placeholder="enter your name"/><br>
+        <input type="email" placeholder="enter your  mail"/><br>
+        <select id="category">
+            <option>Men</option>
+            <option>Women</option>
+            <option>Others</option>
+        </select><br>
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        let form=document.getElementById("form");
+        let input=document.getElementsByTagName("input");
+        input[0].addEventListener("input",function(e){//for 1st input
+            if(e.target.value==""){
+                alert("please enter a valid name")
+            }else{
+                console.log(e.target.value)
+            }
+        })
+        input[1].addEventListener("blur",function(e){//for 2nd input
+             if(e.target.value==""){
+                alert("please enter a valid email")
+            }else{
+                console.log(e.target.value)
+            }
+        })
+        let cat_ele= document.getElementById("category")//for select
+            cat_ele.addEventListener("change",function(e){
+            console.log(e.target.value)
+       })
+        form.addEventListener("submit",function(event){//to remove the default behaviour ...for not getting refresh
+            event.preventDefault();//this is the method to prevent the defaukt behaviour
+           console.log(input)
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <div>
+            <h1>Heads or Tails</h1>
+            <p>Flip a virtual coin with this online free app</p>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRREM1lMufIF9wM90mOpXN78jiZomqni3BvHw&s"><br><br>
+            <button onclick="toss()">Flip the coin</button>
+        </div>
+    </center>
+    <script>
+        function toss(){
+           let a= document.getElementsByTagName("img");
+           let b=document.getElementsByTagName("img");
+           let num = Math.round(Math.random() * 100);
+           console.log("Random Number:", num); 
+           if(num%2==0){ 
+           a[0].src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Indian_1_Rupee_Coin_Obverse_or_Heads.jpg/2048px-Indian_1_Rupee_Coin_Obverse_or_Heads.jpg" ;
+           a[0].style.height="200px";
+           a[0].style.width="200px";
+           } else {
+           b[0].src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRW2z7K0-eZWnhzHVmE9vduBz_RlSyA1bpDyg&s";
+           b[0].style.height="200px";
+           b[0].style.width="200px";
+           }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="hello">HELLO HI</h1>
+    <h2 class="head">How are you</h2>
+    <div class="box">A</div>
+    <div class="box">B</div>
+    <div class="box">C</div>
+
+
+    <script>
+        let h=document.getElementById("hello")
+        console.log(h)
+
+        let h1=document.getElementsByTagName("h2")
+        console.log(h1)
+        console.log(h1[0].innerText)
+      
+        let h2=document.getElementsByClassName("box")
+        console.log(h2[0].innerText)
+        console.log(h2)
+        console.log(h2.length)
+
+        let h3=document.querySelector(".box")
+        console.log(h3.innerText)
+
+
+       
+    </script>
+</body>
+</html>

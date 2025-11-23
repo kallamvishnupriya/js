@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+        // create element
+       let head_ele=document.createElement("h1")
+       head_ele.innerText="heading"
+       document.body.appendChild(head_ele)
+
+       
+       //    create button and change styles
+       let addstyle_button=document.createElement("button")
+       addstyle_button.innerHTML="addStyle"
+       addstyle_button.onclick=function addStyle(){
+        head_ele.style.color="blue"
+       }
+       document.body.appendChild(addstyle_button)
+
+
+       //    create button and remove 
+       let remove=document.createElement("button")
+       remove.textContent="remove button"
+       remove.onclick=function(){
+        document.body.removeChild(head_ele)
+       }
+       document.body.appendChild(remove)
+
+
+    </script>
+</body>
+</html>

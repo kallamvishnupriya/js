@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function getRandomColor() {
+            return "#" + Math.floor(Math.random() * 16777215).toString(16);
+        }
+        let a= document.createElement("div")
+        a.style.height="200px";
+        a.style.width="200px";
+        a.style.border="2px solid black";
+        a.style.backgroundColor="lightgrey"
+        a.addEventListener("click",function(){
+            a.style.backgroundColor="red"
+        })
+        a.addEventListener("dblclick",function(){
+            a.style.backgroundColor="blue"
+        })
+        a.addEventListener("mouseover",function(){
+            a.style.backgroundColor="green"
+        })
+        a.addEventListener("mouseout",function(){
+            a.style.backgroundColor="lightgrey"
+        })
+        document.addEventListener("keydown", function () {
+            a.style.backgroundColor = getRandomColor();
+        });
+        document.body.append(a)
+        // <!--inline,online,addeventlisteners-->
+    </script>
+</body>
+</html>

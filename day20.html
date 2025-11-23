@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="box">Hi</div>
+    <script>
+    let a=document.createElement("h1")
+    a.innerHTML="Heading"
+    let input=document.createElement("input")
+    let btn=document.createElement("button")
+    btn.innerHTML="ClickMe!"
+    btn.addEventListener("click",function(){
+          a.style.color="red"
+    })
+    document.body.append(a,btn,input)
+
+    let count = 0;
+    document.body.addEventListener("click", () => {
+    count++;
+    console.log(count);
+    });
+    let n = 10;
+    btn.addEventListener("click", () => {
+    n--;
+    console.log(n);
+    });
+    input.addEventListener("input", () => {
+    console.log("Typed");
+    });
+    document.body.addEventListener("click", () => {
+    console.log("Body");
+    }, true); // capture
+    btn.addEventListener("click", () => {
+    console.log("Btn");
+    });
+    document.getElementById("box").addEventListener("mouseover", () => {
+    console.log("Hover");
+    });
+    document.getElementById("box").style.height="100px";
+    document.getElementById("box").style.width="100px";
+    document.getElementById("box").style.border="2px solid black";
+    document.addEventListener("keydown", (e) => {
+    console.log(e.key);
+    });
+
+    </script>
+</body>
+</html>

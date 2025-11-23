@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display:flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <form id="form">
+        <h1>Registration form</h1>
+
+        <input id="name" type="text" placeholder="enter your name"><br>
+        <input id="email" type="email" placeholder="enter your email"><br>
+
+        <select id="select_cat">
+            <option value="">Select</option>
+            <option>Student</option>
+            <option>Developer</option>
+            <option>Teacher</option>
+        </select><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+<script>
+     let form = document.getElementById("form")
+     let nameInput = document.getElementById("name")
+     let emailInput = document.getElementById("email")
+     let roleSelect = document.getElementById("select_cat")
+
+    
+    nameInput.addEventListener("focus", function(){
+        console.log("please enter name")
+    })
+
+    emailInput.addEventListener("focus", function(){
+        console.log("please enter mail")
+    })
+
+    
+    nameInput.addEventListener("blur", function(e){
+        if(e.target.value.trim().length >= 3){
+            console.log("Name OK")
+        } else {
+            alert("please enter valid name")
+        }
+    })
+
+   
+    emailInput.addEventListener("blur", function(e){
+        if(e.target.value.includes("@")){
+            console.log("Email OK")
+        } else {
+            alert("Email must contain @")
+        }
+    })
+
+    
+    roleSelect.addEventListener("change", function(e){
+        console.log(e.target.value)
+    })
+
+    
+    form.addEventListener("submit", function(e){
+        e.preventDefault()
+
+        let nameValid = nameInput.value.trim().length >= 3
+        let emailValid = emailInput.value.includes("@")
+        let roleValid = roleSelect.value !== ""
+
+        if(nameValid && emailValid && roleValid){
+            alert("Form Submitted Successfully")
+        } else {
+            alert("Please fix the errors")
+        }
+    })
+</script>
+</body>
+</html>

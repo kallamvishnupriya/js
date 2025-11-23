@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+    let a=document.createElement("p");
+    a.innerText="Heading";
+    a.style.color="red ";
+    let b=document.createElement("img");
+    b.src="https://tse3.mm.bing.net/th/id/OIP.Ddk103lZO4OEM9Rjk9sg2QHaFj?pid=Api&P=0&h=220";
+    b.style.height="300px";
+    b.style.width="300px";
+    pdiv=document.createElement("div");
+    pdiv.style.height="400px";
+    pdiv.style.width="400px";
+    pdiv.style.border="2px solid black";
+    let btn=document.createElement("button")
+    btn.innerText="ClickMe"
+    btn.onclick=function add(){
+        cdiv=document.createElement("div");
+        cdiv.style.height="100px";
+        cdiv.style.width="100px";
+        cdiv.style.border="1px solid black";
+        cdiv.style.backgroundColor="red";
+        let closeBtn = document.createElement("button");
+        closeBtn.innerText = "X";
+        cdiv.append(closeBtn)
+        closeBtn.onclick = function () {
+            cdiv.remove();
+        };
+        pdiv.append(cdiv)
+    }
+    document.body.append(a,b,pdiv,btn)
+</script>
+</html>

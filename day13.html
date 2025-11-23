@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // let a=document.createElement("input")
+        // a.placeholder="Enter Task"
+        
+        // let br1=document.createElement("br")
+        // let br2=document.createElement("br")
+
+        // let b=document.createElement("input")
+        // b.type="Color"
+
+        // let br3=document.createElement("br")
+        // let br4=document.createElement("br")
+
+        // let c=document.createElement("button")
+        // c.innerText="Add Task"
+        // c.onclick=function add(){
+        //     div.style.backgroundColor=b.value
+        //     div.innerText=a.value
+        // }
+
+        // let br5=document.createElement("br")
+        // let br6=document.createElement("br")
+          
+        // let div=document.createElement("div")
+        // div.style.border="2px solid black"
+        // div.style.height="300px"
+        // div.style.width="300px"
+    
+
+        // document.body.append(a,br1,br2,b,br3,br4,c,br5,br6,div)
+
+
+
+           
+
+
+
+
+        let a=document.createElement("input")
+        a.placeholder="Enter Comment"
+        
+        let br1=document.createElement("br")
+        let br2=document.createElement("br")
+
+        let b=document.createElement("input")
+        b.type="Color"
+
+        let br3=document.createElement("br")
+        let br4=document.createElement("br")
+
+        let c=document.createElement("button")
+        c.innerText="Add Comment"
+
+        let div=document.createElement("div")
+
+        c.onclick=function add(){
+            let box=document.createElement("div")
+            box.style.backgroundColor=b.value
+            box.innerText=a.value
+            div.appendChild(box)
+            a.value=""
+        }
+
+        let br5=document.createElement("br")
+        let br6=document.createElement("br")
+
+        let hr=document.createElement("hr")
+        
+        
+
+        document.body.append(a,br1,br2,b,br3,br4,c,br5,br6,hr,div)
+          
+    </script>
+</body>
+</html>

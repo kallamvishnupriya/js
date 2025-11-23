@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .head{
+            background-color: bisque;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        let a=document.createElement("h1")
+        a.innerText="hello js"
+        
+        let b=document.createElement("img")
+        b.src="https://i.pinimg.com/736x/a2/2a/f0/a22af0086a2ca5cad763ea4a4caef216.jpg"
+        b.style.height="100px"
+        b.style.width="100px"
+
+        let c=document.createElement("p")
+        c.innerText="Every writing tool in one place Proofread your work to fix grammar, style, and clarity issues. Rewrite, translate, shorten, or expand text in one click. Create an unlimited number of documents, and easily import or export text files."
+        
+        let d=document.createElement("button")
+        d.innerText="Click me!"
+        d.onclick= function addstyles() {
+            // a.classList.add("head")//class list
+            // a.setAttribute("target","head")
+            a.style.color="blue"//normal way
+            a.style.fontSize="50px"
+            c.style.color="red"
+            b.style.display = "block"
+            b.style.margin = "0 auto"
+            b.style.padding="10px"
+            b.style.backgroundColor="black"
+            c.style.alignContent="center"
+            document.body.style.backgroundColor = "lightblue";
+        }
+        
+        let br=document.createElement("br")
+        let br1=document.createElement("br")
+        
+
+        let e=document.createElement("button")
+        e.innerText="click to remove!"
+        e.onclick=function removestyles(){
+            document.body.removeChild(a)
+            c.style.fontSize="30px"
+            c.style.backgroundColor="yellow"
+            d.style.backgroundColor="blue"
+            d.style.padding="10px"
+            b.style.height="300px"
+            b.style.width="300px"
+        }
+
+        document.body.append(a,b,c,d,br,br1,e)
+    </script>
+</body>
+</html>

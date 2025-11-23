@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="heading">Welcome!</h1>
+    <button id="btn">Change Text & Style</button>
+
+    <h2 id="title">Click a Button to Change Background Color</h2>
+    <button class="color-btn" data-color="red">Red</button>
+    <button class="color-btn" data-color="blue">Blue</button>
+    <button class="color-btn" data-color="green">Green</button>
+    <button class="color-btn" data-color="orange">Orange</button>
+    <button id="reset">Reset</button>
+
+    <h3 id="current"></h3>
+
+<script>
+    document.getElementById("btn").addEventListener("click", function () {
+        const h = document.getElementById("heading");
+        h.innerText = "Hello Students!";
+        h.style.color = "green";
+        h.style.fontSize = "30px";
+    });
+    const btns = document.querySelectorAll(".color-btn");
+    const current = document.getElementById("current");
+
+    btns.forEach(btn => {
+        btn.addEventListener("click", function () {
+            const color = btn.getAttribute("data-color");
+            document.body.style.backgroundColor = color;
+            current.innerText = "Current Color: " + color;
+        });
+    });
+
+    document.getElementById("reset").addEventListener("click", function () {
+        document.body.style.backgroundColor = "white";
+        current.innerText = "";
+    });
+</script>
+
+</body>
+</html>

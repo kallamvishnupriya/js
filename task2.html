@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        let head=document.createElement("h1");
+        head.innerHTML="Resizing the Image"
+         
+        let para=document.createElement("p")
+        para.innerHTML="increase the width of an image by clicking the plus button and decrease by clicking the minus button. for every action ,the image increases or decreases by 5px";
+
+        let img=document.createElement("img")
+        img.src="https://paradepets.com/.image/w_3840,q_auto:good,c_fill,ar_1:1/MTkxMzY1Nzg4NjczMzIwNTQ2/cutest-dog-breeds-jpg.jpg?arena_f_auto";
+        img.style.height="500px";
+        img.style.width="500px";
+        img.style.border="2px solid black";
+
+        let br=document.createElement("br")
+
+        let btn=document.createElement("div");
+        btn.style.height="50px";
+        btn.style.width="150px";
+        btn.style.backgroundColor="lightgrey";
+        btn.style.display="flex";
+        btn.style.justifyContent="space-between";
+        btn.style.alignItems="center";
+        btn.style.position="relative";          
+        btn.style.padding="0 10px";
+        
+        let btn1=document.createElement("button");
+        btn1.innerHTML=" - ";
+        btn1.style.border="none";
+        btn1.style.padding="15px";
+        btn.append(btn1)
+        btn1.addEventListener("click",function(){
+            let w = parseInt(img.style.width);
+            img.style.width = (w - 5) + "px";
+            let w1 = parseInt(img.style.height);
+            img.style.height = (w -5) + "px";
+        })
+
+        let btn2=document.createElement("button");
+        btn2.innerHTML="+";
+        btn2.style.border="none";
+        btn2.style.padding="15px";
+        btn.append(btn2)
+        btn2.onclick = function () {
+             let w = parseInt(img.style.width);
+            img.style.width = (w + 5) + "px";
+            let w1 = parseInt(img.style.height);
+            img.style.height = (w + 5) + "px";
+        }
+
+        let mid=document.createElement("p")
+        mid.innerHTML="| 5px |";
+        mid.style.position="absolute";
+        mid.style.left="50%";
+        mid.style.transform="translateX(-50%)";
+        mid.style.margin="0";
+        btn.append(mid)
+        
+
+        
+
+
+        document.body.append(head,para,img,br,btn)
+    </script>
+</body>
+</html>

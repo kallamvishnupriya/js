@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <script>
+
+        let a=document.createElement("button")
+        a.onclick=function red(v){
+          let div11=document.createElement("div")
+          let btn1=document.createElement("button")
+          btn1.onclick=function removered(){
+            div11.remove()
+          }
+          btn1.innerText="X"
+          div11.style.height="100px"
+          div11.style.width="100px"
+          div11.style.backgroundColor="red"
+          div.appendChild(div11)
+          div11.appendChild(btn1)
+        }
+        a.innerHTML="Red"
+        a.style.padding="20px"
+        a.style.backgroundColor="red"
+        a.style.display="inline-block"
+        a.style.marginRight = "10px"
+
+
+        
+        let b=document.createElement("button")
+        b.onclick=function red(v){
+            console.log(v.target)
+            let div12=document.createElement("div")
+            let btn1=document.createElement("button")
+            btn1.onclick=function removered(){
+            div12.remove()
+          }
+            btn1.innerText="X"
+            div12.style.height="100px"
+            div12.style.width="100px"
+            div12.style.backgroundColor="blue"
+            div.appendChild(div12)
+            div12.appendChild(btn1)
+        }
+        b.innerHTML="blue"
+        b.style.padding="20px"
+        b.style.backgroundColor="blue"
+        b.style.display="inline-block"
+        b.style.marginRight = "10px"
+
+
+
+        let c=document.createElement("button")
+        c.onclick=function red(v){
+            console.log(v.target)
+            let div13=document.createElement("div")
+            let btn1=document.createElement("button")
+            btn1.onclick=function removered(){
+            div13.remove()
+          }
+            btn1.innerText="X"
+            div13.style.height="100px"
+            div13.style.width="100px"
+            div13.style.backgroundColor="yellow"
+            div.appendChild(div13)
+            div13.appendChild(btn1)
+            
+        }
+        c.innerHTML="yellow"
+        c.style.padding="20px"
+        c.style.backgroundColor="yellow"
+        c.style.display="inline-block"
+        c.style.marginRight = "10px"
+
+
+
+        let d=document.createElement("button")
+        d.onclick=function red(v){
+            console.log(v.target)
+            let div14=document.createElement("div")
+            let btn1=document.createElement("button")
+            btn1.onclick=function removered(){
+            div14.remove()
+          }
+            btn1.innerText="X"
+            div14.style.height="100px"
+            div14.style.width="100px"
+            div14.style.backgroundColor="orange"
+            div.appendChild(div14)
+            div14.appendChild(btn1)
+        }
+        d.innerHTML="orange"
+        d.style.padding="20px"
+        d.style.backgroundColor="orange"
+        d.style.display="inline-block"
+        d.style.marginRight = "10px"
+
+
+
+        let e=document.createElement("button")
+        e.onclick=function red(v){
+            console.log(v.target)
+            let div15=document.createElement("div")
+            let btn1=document.createElement("button")
+            btn1.onclick=function removered(){
+            div15.remove()
+          }
+            btn1.innerText="X"
+            div15.style.height="100px"
+            div15.style.width="100px"
+            div15.style.backgroundColor="green"
+            div.appendChild(div15)
+            div15.appendChild(btn1)
+        }
+        e.innerHTML="green"
+        e.style.padding="20px"
+        e.style.backgroundColor="green"
+        e.style.display="inline-block"
+        e.style.marginRight = "10px"
+
+
+
+        let f=document.createElement("button")
+        f.onclick=function red(v){
+            console.log(v.target)
+            let div16=document.createElement("div")
+            let btn1=document.createElement("button")
+            btn1.onclick=function removered(){
+            div16.remove()
+          }
+            btn1.innerText="X"
+            div16.style.height="100px"
+            div16.style.width="100px"
+            div16.style.backgroundColor="pink"
+            div.appendChild(div16)
+            div16.appendChild(btn1)
+        }
+        f.innerHTML="pink"
+        f.style.padding="20px"
+        f.style.backgroundColor="pink"
+        f.style.display="inline-block"
+        f.style.marginRight = "10px"
+
+
+
+        let g=document.createElement("button")
+        g.innerHTML="Clear All"
+        g.style.padding="20px"
+        g.style.display="inline-block"
+        g.onclick=function removediv(){
+            div.innerHTML=""
+            
+        }
+       
+
+        let heading=document.createElement("h2")
+        heading.innerText="Boxes Area"
+
+        let div=document.createElement("div")
+        div.style.border="2px solid black"
+        div.style.height="500px"
+        div.style.width="500px"
+        div.style.display="flex"
+       
+        
+
+
+
+    
+        document.body.append(a,b,c,d,e,f,g,heading,div)
+
+
+
+        
+    </script>
+</body>
+</html>

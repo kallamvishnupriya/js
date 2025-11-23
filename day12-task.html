@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .a-styles{
+            color:blue
+        }
+         .b-styles{
+            color:red
+        }
+        .c-styles{
+            padding:10px;
+            background-color: aqua;
+            
+        }
+        .e-styles{
+            color:yellow;
+            background-color: green;
+        } 
+
+    </style>
+</head>
+<body>
+    <script>
+        //heading
+        let a=document.createElement("h1")
+        a.innerText="KALLAM VISHNU PRIYA"
+
+        //paragrapg
+        let b=document.createElement("p")
+        b.innerText="Every writing tool in one place Proofread your work to fix grammar, style, and clarity issues. Rewrite, translate, shorten, or expand text in one click. Create an unlimited number of documents, and easily import or export text files."
+        
+        //image
+        let c=document.createElement("img")
+        c.src="https://i.pinimg.com/736x/ba/ee/b5/baeeb58fe0fc993520651efdf75175e1.jpg"
+        c.style.height="300px"
+        c.style.width="200px"
+        
+        //list
+        let d=document.createElement("li")
+        d.innerText="item-1"
+        let d1=document.createElement("li")
+        d1.innerText="item-2"
+        let d2=document.createElement("li")
+        d2.innerText="item-3"
+        let d3=document.createElement("li")
+        d3.innerText="item-4"
+        
+        
+        //button
+        let e=document.createElement("button")
+        e.innerHTML="click Me!"
+        e.onclick=function changes(){
+            a.classList.add("a-styles")
+            b.classList.add("b-styles")
+            c.classList.add("c-styles")
+            e.classList.add("e-styles")
+        }
+         
+        let br=document.createElement("br")
+        let br1=document.createElement("br")
+         
+        let g=document.createElement("button")
+        g.innerText="Click To Remove"
+        g.onclick=function remove(){
+            d1.remove()
+            d2.remove()
+            d3.remove()
+        }
+        
+
+        let br2=document.createElement("br")
+        let br3=document.createElement("br")
+
+        let f=document.createElement("button")
+        f.innerText="Click To Add"
+        f.onclick=function Add(){
+            document.body.append(d1, d2, d3)
+            
+        }
+
+        document.body.append(a,b,c,d,d1,d2,d3,e,br,br1,g,br2,br3,f)
+
+    </script>
+</body>
+</html>

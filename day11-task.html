@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Access 10 Elements</h2>
+
+  <div id="item-1">Item 1</div>
+  <div id="item-2">Item 2</div>
+  <div id="item-3">Item 3</div>
+  <div id="item-4">Item 4</div>
+  <div id="item-5">Item 5</div>
+  <div id="item-6">Item 6</div>
+  <div id="item-7">Item 7</div>
+  <div id="item-8">Item 8</div>
+  <div id="item-9">Item 9</div>
+  <div id="item-10">Item 10</div>
+  <script>
+    // Using querySelector() — accesses only the first matching element
+    let firstItem = document.querySelector("#item-1");
+    console.log("Using querySelector:");
+    console.log(firstItem.textContent);
+    console.log(firstItem.textContent="after update")
+    console.log(firstItem.style.color="blue")
+
+    // Using querySelectorAll() — accesses ALL matching elements
+    let allItems = document.querySelectorAll("div");
+    console.log("Using querySelectorAll:");
+    for( let i =0;i<allItems.length;i++){
+        console.log(allItems[i].textContent)
+    }
+    console.log(allItems[0].textContent="after update 1")
+    allItems[1].textContent="after update 2"
+    allItems[2].textContent="after update 3"
+    allItems[3].textContent="after update 4"
+    allItems[4].textContent="after update 5"
+    console.log(allItems[4].style.color="green")
+    console.log(allItems[3].style.color="yellow")
+    console.log(allItems[2].style.color="red")
+  
+  </script>
+</body>
+</html>
