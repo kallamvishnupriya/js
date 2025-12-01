@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--
+    deep vs shallow copy:-
+    shallow copy:-exists in same memory
+    deep copy:-creates new memeory for both
+    -->
+     <script>
+    // <!--shallow cppy--> :- new memory was allocated
+    const a=[1,2,3,[4,5]]
+    const b=[...a]
+    a[0]=5
+    a[3][0]=10  
+    console.log(a,b)
+    //deep copy :- 
+    const c=[1,2,3,[4,5]]
+    const d=JSON.parse(JSON.stringify(c));
+    c[0]=5
+    c[3][0]=10
+    console.log(c,d)
+    </script>
+</body>
+</html>

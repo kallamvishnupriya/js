@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO-DO LIST</title>
+
+    <style>
+        body{
+            display:flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+        ul {
+            margin-top: 20px;
+            padding: 0;
+        }
+        li {
+            margin: 5px 0;
+            padding: 8px;
+            background: #eee;
+            width: 300px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>TO-DO LIST</h1>
+
+    <script>
+        let input = document.createElement("input");
+        input.placeholder = "Enter todo item...";
+
+        let add_first = document.createElement("button");
+        add_first.textContent = "Add First";
+
+        let add_last = document.createElement("button");
+        add_last.textContent = "Add Last";
+
+        let delete_first = document.createElement("button");
+        delete_first.textContent = "Delete First";
+
+        let delete_last = document.createElement("button");
+        delete_last.textContent = "Delete Last";
+
+        let list = document.createElement("ul");
+        list.style.listStyle = "none";
+
+        add_first.addEventListener("click", () => {
+            if (input.value.trim() === "") return;
+            let li = document.createElement("li");
+            li.textContent = input.value;
+            list.prepend(li);
+            input.value = "";
+        });
+
+        add_last.addEventListener("click", () => {
+            if (input.value.trim() === "") return;
+            let li = document.createElement("li");
+            li.textContent = input.value;
+            list.append(li);
+            input.value = "";
+        });
+
+        delete_first.addEventListener("click", () => {
+             list.firstChild.remove();
+        });
+
+        delete_last.addEventListener("click", () => {
+             list.lastChild.remove();
+        });
+
+        document.body.append(input, add_first, add_last, delete_first, delete_last, list);
+    </script>
+</body>
+</html>

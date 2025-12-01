@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display:flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .task {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 20px;
+            width: 200px;
+            border: 2px solid grey;
+            margin-top: 5px;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        let h1=document.createElement("h1");
+        h1.innerHTML="TO-DO LIST";
+        let user_input=document.createElement("input");
+        user_input.placeholder = "Enter task...";
+        let br=document.createElement("br")
+        let btn=document.createElement("button");
+        btn.innerHTML="Add";
+        btn.addEventListener("click",function(){
+            let input=document.createElement("div");
+            input.className = "task";
+            let task = user_input.value;
+            if (task.trim() === "") {
+                alert("Please enter a task before adding!");
+                return;
+            }
+            input.innerHTML = task;
+            user_input.value = "";
+            let done=document.createElement("button")
+            done.innerHTML="Done";
+            done.addEventListener("click",function(){
+                input.style.backgroundColor="green";
+                done.remove();
+            })
+            let del=document.createElement("button")
+            del.innerHTML="Delete";
+            del.addEventListener("click",function(){
+                input.remove();
+            })
+            input.append(done,del)
+            document.body.append(input)
+        })
+
+
+
+        document.body.append(h1,user_input,br,btn);
+    </script>
+</body>
+</html>

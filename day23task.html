@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display:flex;
+            align-items: center;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+        <h1>FORM</h1>
+        <input type="text" placeholder="enter name"><br><br>
+        <button id="darkbtn"> Dark</button>
+</body>
+<script>
+    let a=document.getElementById("darkbtn");
+    a.addEventListener("click",function(event){
+        document.body.style.backgroundColor="black";
+        localStorage.setItem("theme", "dark");
+    });
+    if (localStorage.getItem("theme") === "dark") {
+        document.body.style.backgroundColor = "black";
+    }
+    document.body.append(a)
+</script>
+</html>

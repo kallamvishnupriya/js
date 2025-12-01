@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Directory</title>
+    <style>
+        .card {
+            width: 250px;
+            padding: 15px;
+            margin: 10px;
+            background: #f0f8ff;
+            border-radius: 10px;
+            box-shadow: 0 0 5px gray;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button onclick="showStudents()">Show Students</button>
+
+    <div class="container" id="studentContainer"></div>
+
+<script>
+
+let students = [
+    {
+        name: "Priya",
+        age: 21,
+        marks: 88,
+        skills: ["JavaScript", "HTML", "CSS"],
+        address: { city: "Chennai", pincode: 600001 }
+    },
+    {
+        name: "Rahul",
+        age: 22,
+        marks: 92,
+        skills: ["Python", "SQL"],
+        address: { city: "Hyderabad", pincode: 500001 }
+    },
+    {
+        name: "Anjali",
+        age: 20,
+        marks: 79,
+        skills: ["Java", "React"],
+        address: { city: "Bangalore", pincode: 560001 }
+    }
+]
+
+
+function showStudents() {
+    let box = document.getElementById("studentContainer")
+    box.innerHTML = ""   // clear previous cards
+
+    for (let s of students) {
+        let card = document.createElement("div")
+        card.className = "card"
+
+        card.innerHTML = `
+            <h3>${s.name}</h3>
+            <p><b>Age:</b> ${s.age}</p>
+            <p><b>Marks:</b> ${s.marks}</p>
+            <p><b>Skills:</b> ${s.skills.join(", ")}</p>
+            <p><b>Address:</b> ${s.address.city}, ${s.address.pincode}</p>
+        `
+
+        box.appendChild(card)
+    }
+}
+
+</script>
+</body>
+</html>

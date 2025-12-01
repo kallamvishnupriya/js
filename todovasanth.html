@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todos</title>
+    <style>
+          *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 20px;
+            }
+
+            h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            }
+
+            form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            }
+
+            #todo-input {
+            flex: 1;
+            padding: 8px;
+            }
+
+            button {
+            padding: 8px 14px;
+            cursor: pointer;
+            }
+
+            ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            }
+
+            li {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            }
+
+            li button {
+            padding: 4px 8px;
+            }
+
+    </style>
+</head>
+
+<body>
+    <h2>Todo List</h2>
+
+    <form id="todo-form">
+        <input id="todo-input" type="text" placeholder="Add a task..." required />
+        <button>Add</button>
+    </form>
+
+    <ul id="todo-list"></ul>
+
+    <script>
+                    const input= document.getElementById("todo-input")
+            const form = document.getElementById("todo-form")
+            const list = document.getElementById("todo-list")
+
+            let todos = JSON.parse(localStorage.getItem("todos")) || [];
+
+            renderTodos();
+
+            form.addEventListener("submit", e => {
+            e.preventDefault();
+            const text = input.value.trim();
+            if (text === "") return;
+
+            todos.push(text);
+            input.value = "";
+
+            saveTodos();
+            renderTodos();
+            });
+
+            function renderTodos() {
+            list.innerHTML = "";
+
+            todos.forEach((todo, index) => {
+                const li = document.createElement("li");
+                li.innerHTML = `
+                ${todo}
+                <button onclick="deleteTodo(${index})">X</button>
+                `;
+                list.appendChild(li);
+            });
+            }
+
+            function deleteTodo(index) {
+            todos.splice(index, 1);
+            saveTodos();
+            renderTodos();
+            }
+
+            function saveTodos() {
+            localStorage.setItem("todos", JSON.stringify(todos));
+            }
+
+    </script>
+</body>
+
+</html>

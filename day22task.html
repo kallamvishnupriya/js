@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Name Validation UI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    #message {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Enter Your Name</h2>
+  <input type="text" id="nameInput" placeholder="Your name" />
+  <button id="submitBtn">Submit</button>
+  <button id="darkbtn">Dark</button>
+
+  <div id="message"></div>
+
+  <script>
+    const input = document.getElementById('nameInput');
+    const button = document.getElementById('submitBtn');
+    const message = document.getElementById('message');
+    const dark = document.getElementById('darkbtn');
+
+    button.addEventListener('click', () => {
+      const name = input.value.trim();
+
+      if (!name) {
+        message.textContent = 'Name is required';
+        message.style.color = 'red';
+      } else if (name.length < 3) {
+        message.textContent = 'Name must be at least 3 characters';
+        message.style.color = 'orange';
+      } else {
+        message.textContent = "Welcome ," +input.value;
+        message.style.color = 'green';
+      }
+    });
+  </script>
+</body>
+</html>

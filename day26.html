@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        let h1= document.createElement("h1")
+        h1.innerHTML="SNAKE GAME"
+        let big_div=document.createElement("div");
+        big_div.style.height="500px";
+        big_div.style.width="500px";
+        big_div.style.border="2px solid black";
+        big_div.style.boxSizing = "border-box";
+
+        //food
+            let food = document.createElement("div");
+            food.style.height = "20px";
+            food.style.width = "20px";
+            food.style.background = "red";
+            food.style.position = "absolute";
+            let x = Math.floor(Math.random() * 25) * 20;
+            let y = Math.floor(Math.random() * 25) * 20;
+            food.style.left = x + "px";
+            food.style.top = y + "px";
+            big_div.append(food)
+        document.body.append(h1,big_div)
+    </script>
+</body>
+</html>

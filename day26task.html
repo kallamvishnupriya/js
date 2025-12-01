@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Students</title>
+  <style>
+    .card {
+      border: 1px solid #888;
+      padding: 10px;
+      margin: 10px 0;
+      width: 250px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<button onclick="showStudents()">Show Students</button>
+
+<div id="output"></div>
+
+<script>
+
+  var students = [
+    {
+      name: "John",
+      age: 20,
+      marks: 85,
+      skills: ["HTML", "CSS"],
+      address: { city: "Delhi", pincode: 110001 }
+    },
+    {
+      name: "Anna",
+      age: 22,
+      marks: 92,
+      skills: ["JavaScript", "React"],
+      address: { city: "Mumbai", pincode: 400001 }
+    }
+  ];
+
+  function showStudents() {
+    var box = document.getElementById("output");
+    box.innerHTML = "";
+
+    for (var i = 0; i < students.length; i++) {
+      var stu = students[i];
+
+      var card = "<div class='card'>" +
+        "<p><b>Name:</b> " + stu.name + "</p>" +
+        "<p><b>Age:</b> " + stu.age + "</p>" +
+        "<p><b>Marks:</b> " + stu.marks + "</p>" +
+        "<p><b>Skills:</b> " + stu.skills.join(", ") + "</p>" +
+        "<p><b>Address:</b> " + stu.address.city + ", " + stu.address.pincode + "</p>" +
+      "</div>";
+
+      box.innerHTML += card;
+    }
+  }
+
+</script>
+
+</body>
+</html>

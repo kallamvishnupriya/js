@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin-top:50px;
+        }
+        div{
+            padding:50px;
+            border:2px solid black;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div>
+            <div>
+               <div>
+
+               </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    let div=document.getElementsByTagName("div")
+    div[0].addEventListener("click",function(){
+        console.log("parent");
+        div[0].style.backgroundColor="green";
+    },)
+    div[1].addEventListener("click",function(){
+        console.log("child");
+        div[1].style.backgroundColor="red";
+    },true)
+    div[2].addEventListener("click",function(){
+        console.log("sub-child");
+        div[2].style.backgroundColor="blue";
+    },true)
+    div[3].addEventListener("click",function(){
+        console.log("sub-child-2");
+        div[3].style.backgroundColor="yellow";
+    },)
+</script>
+</html>
